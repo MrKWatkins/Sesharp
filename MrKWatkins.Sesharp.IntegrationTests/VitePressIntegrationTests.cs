@@ -36,7 +36,7 @@ public sealed class VitePressIntegrationTests : TestFixture
             await image.CreateAsync();
 
             await using var container = new ContainerBuilder(image)
-                .WithResourceMapping(directory, "/app/docs")
+                .WithResourceMapping(directory, new DirectoryInfo("/app/docs"))
                 .WithCommand("sh", "-c", "node_modules/.bin/vitepress build docs && echo SESHARP_BUILD_COMPLETE")
                 .WithWaitStrategy(Wait.ForUnixContainer().UntilMessageIsLogged("SESHARP_BUILD_COMPLETE",
                     options => options.WithMode(WaitStrategyMode.OneShot)))
@@ -95,7 +95,7 @@ public sealed class VitePressIntegrationTests : TestFixture
                 }
                 target.AbsolutePath.Should().StartWith(Base);
                 var targetPath = Uri.UnescapeDataString(target.AbsolutePath[Base.Length..]);
-                if (targetPath.EndsWith('/'))
+                if (targetPath.EndsWith('/', StringComparison.Ordinal))
                 {
                     targetPath += "index.html";
                 }

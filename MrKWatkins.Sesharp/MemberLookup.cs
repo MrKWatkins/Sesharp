@@ -37,7 +37,7 @@ public sealed class MemberLookup
     [Pure]
     public (MemberInfo Member, MemberLocation Location) Get(XmlDocId id)
     {
-        if (id.Id.StartsWith('N'))
+        if (id.Id.StartsWith('N', StringComparison.Ordinal))
         {
             throw new ArgumentException("Namespaces are not supported.", nameof(id));
         }
